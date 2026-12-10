@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СЕВЕР | Выбор даты и времени</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="container header-row">
+      <span class="brand">СЕВЕР / БАРБЕРШОП</span>
+      <span class="header-caption">НИЖНИЙ НОВГОРОД&nbsp; / &nbsp;ОНЛАЙН-ЗАПИСЬ</span>
+    </div>
+  </header>
+
+  <main class="container booking">
+    <nav class="step-nav" aria-label="Шаги записи">
+      <ol class="step-list">
+        <li class="step step--done">1. Мастер</li>
+        <li class="step step--done">2. Услуга</li>
+        <li class="step step--current" aria-current="step">3. Дата и время</li>
+        <li class="step">4. Контакты</li>
+        <li class="step">5. Готово</li>
+      </ol>
+    </nav>
+
+    <header class="booking-intro">
+      <h1 class="page-title">Когда вам удобно?</h1>
+      <p class="page-description">Выберите день, затем нажмите на свободное время.</p>
+    </header>
+
+    <section class="booking-card date-card" id="choose-date" aria-labelledby="month-title">
+      <div class="month-nav">
+        <h2 class="card-title" id="month-title" aria-live="polite"></h2>
+        <div class="month-controls">
+          <button class="choice choice--outline month-arrow" type="button" id="prev-month" aria-label="Предыдущий месяц">‹</button>
+          <button class="choice choice--outline month-arrow" type="button" id="next-month" aria-label="Следующий месяц">›</button>
+        </div>
+      </div>
+      <div class="calendar-weekdays" aria-hidden="true">
+        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+      </div>
+      <div class="calendar-grid" id="calendar" role="group" aria-labelledby="month-title"></div>
+      <noscript>Включите JavaScript, чтобы выбрать дату и время.</noscript>
+    </section>
+
+    <section class="booking-card time-card" aria-labelledby="time-title">
+      <h2 class="card-title" id="time-title">Время записи</h2>
+      <p class="page-description" id="slot-hint">Сначала выберите дату</p>
+      <div class="choice-list slot-list" id="time-slots" role="group" aria-label="Время записи"></div>
+    </section>
+
+    <section class="booking-card bottom-bar" aria-label="Ваш выбор">
+      <div>
+        <p class="date-summary" id="booking-summary" aria-live="polite">Выберите дату и время</p>
+        <p class="booking-status" id="booking-status" role="status"></p>
+      </div>
+      <div class="booking-actions">
+        <a class="choice choice--outline back-link" href="#choose-date">Назад</a>
+        <button class="choice choice--primary" id="continue-button" type="button" disabled>Далее</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="footer-brand">СЕВЕР&nbsp; / &nbsp;Нижний Новгород</span>
+      <span class="footer-hours">Ежедневно, 10:00–20:00</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
