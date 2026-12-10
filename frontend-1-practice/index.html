@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>СЕВЕР | Выбор даты и времени</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="container header-row">
+      <span class="brand">СЕВЕР / БАРБЕРШОП</span>
+      <span class="header-caption">НИЖНИЙ НОВГОРОД&nbsp; / &nbsp;ОНЛАЙН-ЗАПИСЬ</span>
+    </div>
+  </header>
+
+  <main class="container booking">
+    <nav class="step-nav" aria-label="Шаги записи">
+      <ol class="step-list">
+        <li class="step step--done">1. Мастер</li>
+        <li class="step step--done">2. Услуга</li>
+        <li class="step step--current" aria-current="step">3. Дата и время</li>
+        <li class="step">4. Контакты</li>
+        <li class="step">5. Готово</li>
+      </ol>
+    </nav>
+
+    <header class="booking-intro">
+      <h1 class="page-title">Когда вам удобно?</h1>
+      <p class="page-description">Выберите день, затем нажмите на свободное время.</p>
+    </header>
+
+    <section class="booking-card date-card" id="choose-date" aria-labelledby="month-title">
+      <h2 class="card-title" id="month-title">Декабрь 2026</h2>
+      <div class="choice-list" role="group" aria-label="Дни декабря">
+        <a class="choice choice--primary date-choice" href="#date-selected" aria-label="12 декабря, суббота"><time datetime="2026-12-12">12 сб</time></a>
+        <button class="choice choice--outline" type="button" disabled aria-label="13 декабря, воскресенье, нет свободных мест">13 вс</button>
+        <button class="choice choice--outline" type="button" disabled aria-label="14 декабря, понедельник, нет свободных мест">14 пн</button>
+      </div>
+      <p class="date-summary date-summary--selected" id="date-selected">Выбрано: <time datetime="2026-12-12">12 декабря, суббота</time></p>
+      <p class="date-summary date-summary--prompt">Доступная дата: 12 декабря</p>
+    </section>
+
+    <section class="booking-card time-card" aria-labelledby="time-title">
+      <h2 class="card-title" id="time-title">
+        <span class="card-title--selected">Свободно в 15:00</span>
+        <span class="card-title--prompt">Сначала выберите дату</span>
+      </h2>
+      <div class="choice-list slot-list" role="group" aria-label="Время записи на 12 декабря">
+        <button class="choice choice--busy" type="button" disabled aria-label="11:00, занято">11:00</button>
+        <button class="choice choice--busy" type="button" disabled aria-label="13:30, занято">13:30</button>
+        <input class="slot-input" type="radio" name="booking-time" id="slot-1500" value="15:00">
+        <label class="choice choice--primary slot-label" for="slot-1500">15:00</label>
+        <button class="choice choice--busy" type="button" disabled aria-label="17:00, занято">17:00</button>
+        <p class="slot-confirmation">Выбрано время: <time datetime="15:00">15:00</time>.</p>
+      </div>
+    </section>
+
+    <a class="choice choice--outline back-link" href="#choose-date">Назад</a>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span class="footer-brand">СЕВЕР&nbsp; / &nbsp;Нижний Новгород</span>
+      <span class="footer-hours">Ежедневно, 10:00–20:00</span>
+    </div>
+  </footer>
+</body>
+</html>

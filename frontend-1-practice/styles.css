@@ -1,0 +1,153 @@
+:root {
+  --ink: #20241f;
+  --muted: #525b51;
+  --background: #f6f4ed;
+  --white: #fff;
+  --green: #243a2f;
+  --green-hover: #345646;
+  --soft-green: #dcebc6;
+  --line: #dfe4da;
+  --disabled: #8d9a93;
+  --busy: #eef1eb;
+  --side-padding: 48px;
+}
+
+* { box-sizing: border-box; }
+.page {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--ink);
+  font-family: Arial, Arimo, "Liberation Sans", sans-serif;
+  font-size: 16px;
+  line-height: normal;
+}
+
+.container {
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  padding-inline: var(--side-padding);
+}
+
+.site-header, .site-footer {
+  color: var(--white);
+  background-color: var(--green);
+}
+.header-row, .footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-block: 28px;
+}
+.brand { font-size: 22px; font-weight: 700; }
+.header-caption { color: var(--soft-green); font-size: 12px; font-weight: 700; }
+
+.booking {
+  display: grid;
+  gap: 24px;
+  padding-block: 48px;
+}
+.step-nav { min-width: 0; }
+.step-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.step {
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--green);
+  background: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+}
+.step--done { background: var(--soft-green); }
+.step--current { color: var(--white); background: var(--green); }
+
+.booking-intro { display: grid; gap: 8px; }
+.page-title, .page-description, .card-title, .date-summary, .slot-confirmation { margin: 0; }
+.page-title { font-size: 38px; }
+.page-description { color: var(--muted); }
+
+.booking-card {
+  display: grid;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background-color: var(--white);
+}
+.card-title { font-size: 22px; font-weight: 700; }
+.choice-list {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  text-decoration: none;
+  font: 700 15px Arial, Arimo, "Liberation Sans", sans-serif;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.choice--primary { color: var(--white); background-color: var(--green); }
+.choice--outline { color: var(--green); border-color: var(--line); background-color: var(--white); }
+.choice--outline:disabled { color: var(--disabled); border-color: #ebeee8; }
+.choice--busy { color: var(--disabled); background-color: var(--busy); }
+.slot-list .choice { border-width: 0; }
+.choice:not(:disabled) { cursor: pointer; }
+.choice:disabled { cursor: not-allowed; }
+.choice--primary:hover:not(:disabled) { background-color: var(--green-hover); }
+.back-link:hover { background-color: var(--soft-green); }
+.choice:focus-visible, .slot-input:focus-visible + .slot-label {
+  outline: 2px solid #457156;
+  outline-offset: 3px;
+}
+.back-link { justify-self: start; }
+
+.date-summary { color: var(--green); font-size: 17px; font-weight: 700; }
+.date-summary--prompt, .card-title--prompt { display: none; }
+.date-card:target .date-summary--selected,
+.date-card:target + .time-card .card-title--selected,
+.date-card:target + .time-card .slot-list { display: none; }
+.date-card:target .date-summary--prompt,
+.date-card:target + .time-card .card-title--prompt { display: block; }
+.date-card:target .date-choice { color: var(--green); background-color: var(--white); border-color: var(--line); }
+.date-card:target .date-choice:hover { background-color: var(--soft-green); }
+
+.slot-input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+}
+.slot-input:checked + .slot-label { box-shadow: 0 0 0 3px var(--soft-green); }
+.slot-confirmation {
+  display: none;
+  flex-basis: 100%;
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 700;
+}
+.slot-input:checked ~ .slot-confirmation { display: block; }
+
+.footer-brand { font-weight: 700; }
+.footer-hours { color: var(--soft-green); font-size: 14px; }
+
+@media (max-width: 620px) {
+  :root { --side-padding: 20px; }
+  .booking { padding-block: 32px; }
+  .page-title { font-size: 32px; }
+  .booking-card { padding: 18px; }
+}
